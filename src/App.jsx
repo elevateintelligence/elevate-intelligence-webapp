@@ -307,43 +307,11 @@ const members = [
   },
 ];
 
-const socialGroups = [
-  {
-    name: 'Elevate Intelligence',
-    links: [{ kind: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/elevate_intelligence/' }],
-  },
-  {
-    name: 'Elevate Coders Academy',
-    links: [
-      { kind: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/elevatecodersacademy/' },
-      { kind: 'github', label: 'GitHub', href: 'https://github.com/engineersurajsahani' },
-      { kind: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@elevatecoders' },
-      { kind: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/elevate.coders.academy' },
-    ],
-  },
-  {
-    name: 'Suraj Sahani',
-    links: [
-      { kind: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/engineersurajsahani/' },
-      { kind: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/engineersurajsahani/' },
-      {
-        kind: 'facebook',
-        label: 'Facebook',
-        href: 'https://www.facebook.com/people/Suraj-Sahani/100077668355471/',
-      },
-      { kind: 'website', label: 'Portfolio', href: 'https://engineersurajsahani.netlify.app/' },
-      {
-        kind: 'website',
-        label: 'Software Engineer Portfolio',
-        href: 'https://softwareengineersurajsahani.netlify.app/',
-      },
-    ],
-  },
-  {
-    name: 'Pawan Gupta',
-    links: [{ kind: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/pawan24aug/' }],
-  },
-];
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const isTouchDevice = () =>
+  typeof window !== 'undefined' && window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
 /* ------------------------------------------------------------------ *
  *  Hooks & utilities
@@ -354,10 +322,11 @@ function useScrollReveal() {
   useEffect(() => {
     const run = () => {
       const nodes = document.querySelectorAll('.reveal:not(.is-in)');
-      if (!('IntersectionObserver' in window)) {
+      if (!('IntersectionObserver' in window) || prefersReducedMotion()) {
         nodes.forEach((n) => n.classList.add('is-in'));
         return null;
       }
+      const isMobile = window.innerWidth <= 720;
       const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -367,7 +336,10 @@ function useScrollReveal() {
             }
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -60px 0px' },
+        {
+          threshold: isMobile ? 0.05 : 0.12,
+          rootMargin: isMobile ? '0px 0px -16px 0px' : '0px 0px -60px 0px',
+        },
       );
       nodes.forEach((n) => io.observe(n));
       return io;
@@ -441,6 +413,7 @@ function TiltCard({ children, className = '', maxTilt = 8, glare = true }) {
   const ref = useRef(null);
   const glareRef = useRef(null);
   const move = (event) => {
+    if (prefersReducedMotion() || isTouchDevice()) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -493,27 +466,31 @@ function Announce() {
   if (!show) return null;
   return (
     <div className="ei-announce">
-      <div className="ei-announce-track">
-        {[0, 1].map((row) => (
-          <div className="ei-announce-row" key={row} aria-hidden={row === 1}>
-            <span>🎓</span>
-            <b>New batches starting soon</b>
-            <i>✳</i>
-            <span>Book a free demo class</span>
-            <i>✳</i>
-            <span>Online + classroom, Koparkhairane · Navi Mumbai</span>
-            <i>✳</i>
-            <span>Science · Mathematics · Programming · Career technology</span>
-            <i>✳</i>
-          </div>
-        ))}
+      <div className="ei-announce-viewport">
+        <div className="ei-announce-track">
+          {[0, 1].map((row) => (
+            <div className="ei-announce-row" key={row} aria-hidden={row === 1}>
+              <span>🎓</span>
+              <b>New batches starting soon</b>
+              <i>✳</i>
+              <span>Book a free demo class</span>
+              <i>✳</i>
+              <span>Online + classroom, Koparkhairane · Navi Mumbai</span>
+              <i>✳</i>
+              <span>Science · Mathematics · Programming · Career technology</span>
+              <i>✳</i>
+            </div>
+          ))}
+        </div>
       </div>
-      <Link className="ei-announce-cta" to="/contact">
-        Book free demo <ArrowRight size={13} />
-      </Link>
-      <button className="ei-announce-close" onClick={() => setShow(false)} aria-label="Dismiss announcement">
-        <X size={14} />
-      </button>
+      <div className="ei-announce-actions">
+        <Link className="ei-announce-cta" to="/contact">
+          Book free demo <ArrowRight size={13} />
+        </Link>
+        <button className="ei-announce-close" onClick={() => setShow(false)} aria-label="Dismiss announcement">
+          <X size={14} />
+        </button>
+      </div>
     </div>
   );
 }
@@ -558,6 +535,9 @@ function Navbar() {
             ))}
           </div>
           <div className="ei-nav-actions">
+            <Link to="/login" className="ei-btn ei-btn-outline ei-btn-sm">
+              Branch Login <ArrowUpRight size={13} />
+            </Link>
             <Link to="/contact" className="ei-btn ei-btn-primary ei-btn-sm">
               <Rocket size={13} /> Book free demo
             </Link>
@@ -714,25 +694,6 @@ function Footer() {
             </ul>
           </div>
         </div>
-        <div className="ei-social-groups">
-          {socialGroups.map((group) => (
-            <div className="ei-social-group" key={group.name}>
-              <h5>{group.name}</h5>
-              <ul>
-                {group.links.map((link) => {
-                  const Icon = SOCIAL_ICONS[link.kind] || Globe;
-                  return (
-                    <li key={link.href}>
-                      <a href={link.href} target="_blank" rel="noreferrer">
-                        <Icon size={14} /> {link.label} <ArrowUpRight size={12} />
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </div>
         <div className="ei-footer-bottom">
           <span>© {new Date().getFullYear()} Elevate Intelligence. All rights reserved.</span>
           <span>
@@ -772,7 +733,7 @@ function BackToTop() {
   return (
     <button
       className={`back-to-top ${show ? 'show' : ''}`}
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })}
       aria-label="Back to top"
     >
       <ChevronUp size={20} />
@@ -821,11 +782,19 @@ function Hero() {
           ))}
         </div>
         <div className="ei-hero-proof reveal" style={delay(280)}>
-          <div className="ei-avatars">
-            <span>EI</span>
-            <span>EI</span>
-            <span>EI</span>
-            <span>EI</span>
+          <div className="ei-avatars" aria-hidden="true">
+            <span>
+              <Atom size={14} />
+            </span>
+            <span>
+              <Brain size={14} />
+            </span>
+            <span>
+              <Code2 size={14} />
+            </span>
+            <span>
+              <Rocket size={14} />
+            </span>
           </div>
           <p>
             <strong>Personal attention.</strong> A learning community that shows up for you.
@@ -909,10 +878,16 @@ function Bento() {
                 </span>
                 <div className="ei-bento-unlock-line">
                   <span>UNLOCK</span>
-                  <span className="ei-avatars sm">
-                    <span>EI</span>
-                    <span>EI</span>
-                    <span>EI</span>
+                  <span className="ei-avatars sm" aria-hidden="true">
+                    <span>
+                      <Atom size={12} />
+                    </span>
+                    <span>
+                      <Code2 size={12} />
+                    </span>
+                    <span>
+                      <Laptop size={12} />
+                    </span>
                   </span>
                   <span>YOUR</span>
                 </div>

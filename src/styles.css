@@ -4800,11 +4800,20 @@ h5,
 /* ---------- announcement ---------- */
 .ei-announce {
   position: relative;
+  display: flex;
+  align-items: center;
   overflow: hidden;
   color: #fff;
   background: linear-gradient(100deg, #223c75, #3156a2 26%, #2f9ed4 50%, #3156a2 76%, #223c75);
   background-size: 280% 100%;
   animation: eiGradShift 18s linear infinite;
+}
+.ei-announce-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
 }
 .ei-announce-track {
   display: flex;
@@ -4832,12 +4841,13 @@ h5,
 .ei-announce-row b {
   font-weight: 800;
 }
-.ei-announce-cta {
-  position: absolute;
-  right: 42px;
-  top: 0;
-  bottom: 0;
+.ei-announce-actions {
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
   z-index: 2;
+}
+.ei-announce-cta {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -4848,21 +4858,19 @@ h5,
   text-decoration: none;
   font-size: 12.5px;
   font-weight: 700;
+  white-space: nowrap;
   transition: background 0.25s;
 }
 .ei-announce-cta:hover {
   background: rgba(12, 24, 48, 0.85);
 }
 .ei-announce-close {
-  position: absolute;
-  right: 9px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 3;
   display: grid;
   place-items: center;
+  align-self: center;
   width: 26px;
   height: 26px;
+  margin: 0 10px;
   border: 0;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.15);
@@ -4872,7 +4880,7 @@ h5,
 }
 .ei-announce-close:hover {
   background: rgba(255, 255, 255, 0.32);
-  transform: translateY(-50%) rotate(90deg);
+  transform: rotate(90deg);
 }
 
 /* ---------- navbar ---------- */
@@ -4938,6 +4946,7 @@ h5,
 .ei-nav-actions {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 10px;
 }
 .ei-nav-mobile {
@@ -5725,12 +5734,15 @@ h5,
 /* ---------- journey ---------- */
 .ei-journey-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(12, 1fr);
   gap: 18px;
 }
 .ei-journey {
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  grid-column: span 3;
   border-radius: 22px;
   padding: 22px;
   background: #fff;
@@ -5739,6 +5751,9 @@ h5,
   transition:
     transform 0.3s var(--ei-ease),
     box-shadow 0.3s var(--ei-ease);
+}
+.ei-journey:nth-child(n + 5) {
+  grid-column: span 4;
 }
 .ei-journey:hover {
   transform: translateY(-6px);
@@ -6719,61 +6734,6 @@ h5,
   color: var(--ei-brand);
   background: #e4ecfa;
 }
-.ei-social-groups {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 18px;
-  padding: 10px 0 34px;
-}
-.ei-social-group {
-  padding: 20px 20px 18px;
-  border-radius: 20px;
-  background: #fbfcff;
-  border: 1px solid var(--ei-line);
-  box-shadow: 0 14px 32px rgba(24, 44, 84, 0.06);
-}
-.ei-social-group h5 {
-  margin: 0 0 14px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ei-brand);
-}
-.ei-social-group ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.ei-social-group a {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #63708a;
-  text-decoration: none;
-  transition:
-    color 0.2s,
-    transform 0.2s;
-}
-.ei-social-group a svg:last-child {
-  opacity: 0.45;
-  transition:
-    transform 0.2s,
-    opacity 0.2s;
-}
-.ei-social-group a:hover {
-  color: var(--ei-brand);
-  transform: translateX(3px);
-}
-.ei-social-group a:hover svg:last-child {
-  opacity: 1;
-  transform: translate(2px, -2px);
-}
 .ei-mentor-socials {
   display: flex;
   flex-wrap: wrap;
@@ -6943,6 +6903,18 @@ h5,
 }
 
 /* ---------- responsive ---------- */
+@media (max-width: 1180px) {
+  .ei-nav-inner {
+    gap: 12px;
+  }
+  .ei-nav-link {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  .ei-nav-actions {
+    gap: 8px;
+  }
+}
 @media (max-width: 1080px) {
   .ei-nav-pill {
     display: none;
@@ -6961,9 +6933,23 @@ h5,
   .ei-feature-grid {
     grid-template-columns: 1fr 1fr;
   }
+  .ei-program-grid > :nth-child(3),
+  .ei-impact-grid > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .ei-impact-grid > :nth-child(3) .ei-impact {
+    min-height: 200px;
+  }
   .ei-lang-grid,
   .ei-journey-grid {
     grid-template-columns: 1fr 1fr;
+  }
+  .ei-journey,
+  .ei-journey:nth-child(n + 5) {
+    grid-column: span 1;
+  }
+  .ei-journey.highlight {
+    grid-column: 1 / -1;
   }
   .ei-value-grid {
     grid-template-columns: 1fr 1fr;
@@ -6985,15 +6971,16 @@ h5,
   .ei-container {
     padding: 0 18px;
   }
+  .ei-announce {
+    animation: none;
+  }
   .ei-announce-row {
     font-size: 10.5px;
     gap: 14px;
     padding: 8px 18px 8px 0;
   }
   .ei-announce-cta {
-    right: 38px;
-    padding: 0 10px;
-    font-size: 10.5px;
+    display: none;
   }
   .ei-hero {
     padding: 56px 0 48px;
@@ -7001,7 +6988,7 @@ h5,
   .ei-hero-title {
     letter-spacing: -0.9px;
   }
-  .ei-brand-mark {
+  .brand-mark {
     width: 40px;
     height: 40px;
   }
@@ -7012,6 +6999,16 @@ h5,
   .ei-journey-grid,
   .ei-mentor-grid {
     grid-template-columns: 1fr;
+  }
+  .ei-program-grid > :nth-child(3),
+  .ei-impact-grid > :nth-child(3),
+  .ei-journey,
+  .ei-journey:nth-child(n + 5),
+  .ei-journey.highlight {
+    grid-column: auto;
+  }
+  .ei-impact-grid > :nth-child(3) .ei-impact {
+    min-height: 240px;
   }
   .ei-value-grid {
     grid-template-columns: 1fr;
@@ -7067,35 +7064,88 @@ h5,
     font-size: 78px;
     left: 18%;
   }
+  .reveal {
+    transform: translateY(14px);
+    transition-duration: 0.45s;
+    transition-delay: min(var(--d, 0ms), 160ms);
+  }
+  .blob {
+    animation: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .tilt-card:hover {
+    box-shadow: none;
+  }
+  .ei-journey:hover,
+  .ei-feature:hover,
+  .ei-review:hover,
+  .ei-faq-item:hover,
+  .ei-hero-pill:hover,
+  .ei-btn-primary:hover,
+  .ei-btn-soft:hover,
+  .ei-btn-outline:hover,
+  .ei-btn-light:hover,
+  .ei-connect-links a:hover,
+  .ei-socials a:hover,
+  .ei-mentor-socials a:hover,
+  .back-to-top:hover {
+    transform: none;
+  }
+  .brand:hover .brand-mark,
+  .ei-bento-poster:hover .ei-bento-poster-logo img,
+  .ei-mentor:hover .ei-mentor-photo img,
+  .ei-program:hover .ei-program-icon,
+  .ei-lang:hover .ei-lang-icon,
+  .ei-journey:hover .ei-journey-icon,
+  .ei-feature:hover .ei-feature-icon,
+  .ei-impact:hover .ei-impact-icon {
+    transform: none;
+  }
 }
 
 /* ---------- accessibility ---------- */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
   }
+  .ei-announce,
   .ei-announce-track,
   .ei-ticker-track,
-  .ei-marquee-track {
-    animation: none;
-  }
+  .ei-marquee-track,
   .blob,
   .ei-quote-deco,
   .ei-story-ring {
     animation: none;
   }
-}
-
-/* Mobile: keep the announcement marquee readable without the inline CTA
-   (the header already offers "Book demo", so nothing is lost). */
-@media (max-width: 720px) {
-  .ei-announce-cta {
-    display: none;
-  }
-
-  .ei-announce-row {
-    padding-right: 46px;
+  .tilt-card,
+  .ei-btn,
+  .ei-btn::after,
+  .brand-mark,
+  .ei-announce-close,
+  .ei-journey,
+  .ei-journey-icon,
+  .ei-journey-foot svg,
+  .ei-feature,
+  .ei-feature-icon,
+  .ei-program-icon,
+  .ei-lang,
+  .ei-lang-icon,
+  .ei-impact-icon,
+  .ei-mentor-photo img,
+  .ei-bento-poster-logo img,
+  .ei-review,
+  .ei-faq-item,
+  .ei-faq-item > button svg,
+  .ei-faq-answer,
+  .back-to-top {
+    transition: none;
   }
 }
 

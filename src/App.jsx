@@ -320,12 +320,20 @@ const isTouchDevice = () =>
 function useScrollReveal() {
   const { pathname } = useLocation();
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
     const run = () => {
       const nodes = document.querySelectorAll('.reveal:not(.is-in)');
       if (!('IntersectionObserver' in window) || prefersReducedMotion()) {
         nodes.forEach((n) => n.classList.add('is-in'));
         return null;
       }
+      const vh = window.innerHeight || 800;
+      nodes.forEach((n) => {
+        const rect = n.getBoundingClientRect();
+        if (rect.top < vh * 0.95 && rect.bottom > 0) n.classList.add('is-in');
+      });
+      const remaining = document.querySelectorAll('.reveal:not(.is-in)');
+      if (!remaining.length) return null;
       const isMobile = window.innerWidth <= 720;
       const io = new IntersectionObserver(
         (entries) => {
@@ -341,7 +349,7 @@ function useScrollReveal() {
           rootMargin: isMobile ? '0px 0px -16px 0px' : '0px 0px -60px 0px',
         },
       );
-      nodes.forEach((n) => io.observe(n));
+      remaining.forEach((n) => io.observe(n));
       return io;
     };
     const io = run();
@@ -451,7 +459,7 @@ function Brand({ light = false }) {
   return (
     <Link to="/" className={`brand ${light ? 'brand-light' : ''}`} aria-label="Elevate Intelligence — Home">
       <span className="brand-mark">
-        <img src="/logo.jpeg" alt="Elevate Intelligence logo" />
+        <img src="/logo.jpeg" alt="Elevate Intelligence logo" width={46} height={46} decoding="async" />
       </span>
       <span className="brand-text">
         <b>ELEVATE</b>
@@ -462,7 +470,21 @@ function Brand({ light = false }) {
 }
 
 function Announce() {
-  const [show, setShow] = useState(true);
+  const [show, setShow] = useState(() => {
+    try {
+      return sessionStorage.getItem('ei_announce_dismissed') !== '1';
+    } catch {
+      return true;
+    }
+  });
+  function dismiss() {
+    setShow(false);
+    try {
+      sessionStorage.setItem('ei_announce_dismissed', '1');
+    } catch {
+      /* ignore storage errors */
+    }
+  }
   if (!show) return null;
   return (
     <div className="ei-announce">
@@ -470,15 +492,15 @@ function Announce() {
         <div className="ei-announce-track">
           {[0, 1].map((row) => (
             <div className="ei-announce-row" key={row} aria-hidden={row === 1}>
-              <span>🎓</span>
+              <span aria-hidden="true">🎓</span>
               <b>New batches starting soon</b>
-              <i>✳</i>
+              <i aria-hidden="true">✳</i>
               <span>Book a free demo class</span>
-              <i>✳</i>
+              <i aria-hidden="true">✳</i>
               <span>Online + classroom, Koparkhairane · Navi Mumbai</span>
-              <i>✳</i>
+              <i aria-hidden="true">✳</i>
               <span>Science · Mathematics · Programming · Career technology</span>
-              <i>✳</i>
+              <i aria-hidden="true">✳</i>
             </div>
           ))}
         </div>
@@ -487,7 +509,7 @@ function Announce() {
         <Link className="ei-announce-cta" to="/contact">
           Book free demo <ArrowRight size={13} />
         </Link>
-        <button className="ei-announce-close" onClick={() => setShow(false)} aria-label="Dismiss announcement">
+        <button className="ei-announce-close" onClick={dismiss} aria-label="Dismiss announcement">
           <X size={14} />
         </button>
       </div>
@@ -498,6 +520,10 @@ function Announce() {
 function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const burgerRef = useRef(null);
+  const drawerRef = useRef(null);
+  const closeRef = useRef(null);
+  const wasOpenRef = useRef(false);
   const links = [
     ['Home', '/'],
     ['Courses', '/courses'],
@@ -513,13 +539,42 @@ function Navbar() {
   }, []);
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      wasOpenRef.current = true;
+      closeRef.current?.focus();
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      burgerRef.current?.focus();
+    }
+    const onKeyDown = (event) => {
+      if (!open) return;
+      if (event.key === 'Escape') {
+        setOpen(false);
+        return;
+      }
+      if (event.key === 'Tab' && drawerRef.current) {
+        const focusables = drawerRef.current.querySelectorAll('a[href], button:not([disabled])');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, [open]);
   return (
     <>
-      <nav className={`ei-nav ${scrolled ? 'is-scrolled' : ''}`}>
+      <nav className={`ei-nav ${scrolled ? 'is-scrolled' : ''}`} aria-label="Main navigation">
         <div className="ei-nav-inner">
           <Brand />
           <div className="ei-nav-pill">
@@ -535,9 +590,9 @@ function Navbar() {
             ))}
           </div>
           <div className="ei-nav-actions">
-            <Link to="/login" className="ei-btn ei-btn-outline ei-btn-sm">
+            <NavLink to="/login" className={({ isActive }) => `ei-btn ei-btn-outline ei-btn-sm ${isActive ? 'active' : ''}`}>
               Branch Login <ArrowUpRight size={13} />
-            </Link>
+            </NavLink>
             <Link to="/contact" className="ei-btn ei-btn-primary ei-btn-sm">
               <Rocket size={13} /> Book free demo
             </Link>
@@ -549,17 +604,32 @@ function Navbar() {
             <Link to="/contact" className="ei-btn ei-btn-primary ei-btn-sm">
               Book demo
             </Link>
-            <button className="ei-burger" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
+            <button
+              ref={burgerRef}
+              className="ei-burger"
+              onClick={() => setOpen(!open)}
+              aria-label="Toggle menu"
+              aria-expanded={open}
+              aria-controls="mobile-nav-drawer"
+            >
               {open ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
       </nav>
-      <div className={`ei-drawer-backdrop ${open ? 'open' : ''}`} onClick={() => setOpen(false)} />
-      <aside className={`ei-drawer ${open ? 'open' : ''}`}>
+      <div className={`ei-drawer-backdrop ${open ? 'open' : ''}`} onClick={() => setOpen(false)} aria-hidden="true" />
+      <aside
+        id="mobile-nav-drawer"
+        ref={drawerRef}
+        className={`ei-drawer ${open ? 'open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+        aria-hidden={!open}
+      >
         <div className="ei-drawer-head">
           <Brand />
-          <button className="ei-burger" onClick={() => setOpen(false)} aria-label="Close menu">
+          <button ref={closeRef} className="ei-burger" onClick={() => setOpen(false)} aria-label="Close menu">
             <X size={16} />
           </button>
         </div>
@@ -915,7 +985,7 @@ function Bento() {
                     <p>A PLACE FOR EVERY AMBITION</p>
                   </div>
                   <div className="ei-bento-poster-logo tilt-pop">
-                    <img src="/logo.jpeg" alt="Elevate Intelligence" />
+                    <img src="/logo.jpeg" alt="Elevate Intelligence" width={150} height={150} decoding="async" />
                   </div>
                   <div className="ei-bento-poster-foot tilt-pop-sm">
                     <Link to="/contact" className="ei-btn ei-btn-light">
@@ -1180,7 +1250,14 @@ function MentorsSection({ full = false }) {
             <TiltCard key={member.name} className="full reveal" maxTilt={6}>
               <article className={`ei-mentor ${index === 0 ? 'lead' : ''}`}>
                 <div className="ei-mentor-photo">
-                  <img src={member.image} alt={member.name} loading="lazy" />
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    width={400}
+                    height={300}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <span className="ei-mentor-focus">
                     <Gift size={11} /> {member.focus}
                   </span>
@@ -1325,9 +1402,12 @@ function FinalCTA() {
 function Home() {
   return (
     <>
+      <a className="ei-skip" href="#main-content">
+        Skip to main content
+      </a>
       <Announce />
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <Ticker />
         <Bento />
@@ -1374,8 +1454,13 @@ function PageHero({ kicker, title, accent, lead }) {
 function Shell({ children }) {
   return (
     <>
+      <a className="ei-skip" href="#main-content">
+        Skip to main content
+      </a>
       <Navbar />
-      <main>{children}</main>
+      <main id="main-content" tabIndex={-1}>
+        {children}
+      </main>
       <Footer />
     </>
   );

@@ -48,8 +48,8 @@ import emailjs from '@emailjs/browser';
 import EntityWorkspace from './EntityWorkspace.jsx';
 
 const API = import.meta.env.VITE_API_URL || 'https://elevate-intelligence-api.onrender.com/api';
-const TEL = '+918169676574';
-const TEL2 = '+918286663068';
+const TEL = '+919930272733';
+const TEL2 = '+917710049625';
 const MAIL = 'info.elevateintelligence@gmail.com';
 
 /* EmailJS — contact enquiry delivery */
@@ -695,93 +695,6 @@ function Footer() {
             </span>
           </div>
         </div>
-        <div className="ei-footer-feature-grid">
-          <article className="ei-footer-feature-card">
-            <span className="ei-footer-feature-icon">
-              <Globe size={20} />
-            </span>
-            <div className="ei-footer-feature-content">
-              <b>Elevate Intelligence</b>
-              <small>Learning that moves you forward</small>
-              <div className="ei-footer-card-links">
-                <a href="/">Website</a>
-                <a href="https://www.instagram.com/elevate_intelligence/" target="_blank" rel="noreferrer">
-                  Instagram
-                </a>
-                <a href="https://www.linkedin.com/in/engineersurajsahani/" target="_blank" rel="noreferrer">
-                  LinkedIn
-                </a>
-                <a href={`mailto:${MAIL}`}>Email</a>
-                <a href={`tel:${TEL}`}>Call us</a>
-              </div>
-            </div>
-          </article>
-
-          <article className="ei-footer-feature-card">
-            <span className="ei-footer-feature-icon">
-              <Youtube size={20} />
-            </span>
-            <div className="ei-footer-feature-content">
-              <b>Elevate Coders Academy</b>
-              <small>Coding & technology learning</small>
-              <div className="ei-footer-card-links">
-                <a href="https://www.youtube.com/@elevatecoders" target="_blank" rel="noreferrer">
-                  YouTube channel
-                </a>
-                <a href="/courses">Explore courses</a>
-                <a href="/contact">Enquiry form</a>
-              </div>
-            </div>
-          </article>
-
-          <article className="ei-footer-feature-card">
-            <span className="ei-footer-feature-icon">
-              <Linkedin size={20} />
-            </span>
-            <div className="ei-footer-feature-content">
-              <b>Suraj Sahani</b>
-              <small>Software Engineer · EdTech Educator</small>
-              <div className="ei-footer-card-links">
-                <a href="https://www.linkedin.com/in/engineersurajsahani/" target="_blank" rel="noreferrer">
-                  LinkedIn
-                </a>
-                <a href="https://www.instagram.com/engineersurajsahani/" target="_blank" rel="noreferrer">
-                  Instagram
-                </a>
-                <a
-                  href="https://www.facebook.com/people/Suraj-Sahani/100077668355471/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Facebook
-                </a>
-                <a href="https://engineersurajsahani.netlify.app/" target="_blank" rel="noreferrer">
-                  Portfolio
-                </a>
-                <a href="https://softwareengineersurajsahani.netlify.app/" target="_blank" rel="noreferrer">
-                  Software Portfolio
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article className="ei-footer-feature-card">
-            <span className="ei-footer-feature-icon">
-              <Instagram size={20} />
-            </span>
-            <div className="ei-footer-feature-content">
-              <b>Pawan Gupta</b>
-              <small>Co-Founder · Mathematics & Science Mentor</small>
-              <div className="ei-footer-card-links">
-                <a href="https://www.instagram.com/pawan24aug/" target="_blank" rel="noreferrer">
-                  Instagram
-                </a>
-                <a href="/team">Meet our team</a>
-                <a href="/contact">Contact us</a>
-              </div>
-            </div>
-          </article>
-        </div>
         <div className="ei-footer-grid">
           <div className="ei-footer-brand">
             <Brand />
@@ -843,10 +756,10 @@ function Footer() {
             <h4>Reach us</h4>
             <ul>
               <li>
-                <a href={`tel:${TEL}`}>+91 81696 76574</a>
+                <a href={`tel:${TEL}`}>+91 99302 72733</a>
               </li>
               <li>
-                <a href={`tel:${TEL2}`}>+91 82866 63068</a>
+                <a href={`tel:${TEL2}`}>+91 77100 49625</a>
               </li>
               <li>
                 <a href={`mailto:${MAIL}`}>{MAIL}</a>
@@ -854,6 +767,127 @@ function Footer() {
             </ul>
           </div>
         </div>
+
+        <div className="ei-footer-feature-grid">
+          <article className="ei-footer-feature-card">
+            <span className="ei-footer-feature-icon">
+              <Globe size={20} />
+            </span>
+            <div className="ei-footer-feature-content">
+              <b>Elevate Intelligence</b>
+              <small>Learning that moves you forward</small>
+              <div className="ei-footer-card-links">
+                <a href="/">Website</a>
+                <a
+                  href="https://www.instagram.com/elevate_intelligence/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Instagram
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/engineersurajsahani/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  LinkedIn
+                </a>
+                <a href={`mailto:${MAIL}`}>Email</a>
+                <a href={`tel:${TEL}`}>Call us</a>
+              </div>
+            </div>
+          </article>
+
+          <article className="ei-footer-feature-card">
+            <span className="ei-footer-feature-icon">
+              <Youtube size={20} />
+            </span>
+            <div className="ei-footer-feature-content">
+              <b>Elevate Coders Academy</b>
+              <small>Coding & technology learning</small>
+              <div className="ei-footer-card-links">
+                <a
+                  href="https://www.youtube.com/@elevatecoders"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  YouTube channel
+                </a>
+                <a href="/courses">Explore courses</a>
+                <a href="/contact">Enquiry form</a>
+              </div>
+            </div>
+          </article>
+
+          <article className="ei-footer-feature-card">
+            <span className="ei-footer-feature-icon">
+              <Linkedin size={20} />
+            </span>
+            <div className="ei-footer-feature-content">
+              <b>Suraj Sahani</b>
+              <small>Software Engineer · EdTech Educator</small>
+              <div className="ei-footer-card-links">
+                <a
+                  href="https://www.linkedin.com/in/engineersurajsahani/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  LinkedIn
+                </a>
+                <a
+                  href="https://www.instagram.com/engineersurajsahani/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Instagram
+                </a>
+                <a
+                  href="https://www.facebook.com/people/Suraj-Sahani/100077668355471/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Facebook
+                </a>
+                <a
+                  href="https://engineersurajsahani.netlify.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Portfolio
+                </a>
+                <a
+                  href="https://softwareengineersurajsahani.netlify.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Software Portfolio
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article className="ei-footer-feature-card">
+            <span className="ei-footer-feature-icon">
+              <Instagram size={20} />
+            </span>
+            <div className="ei-footer-feature-content">
+              <b>Pawan Gupta</b>
+              <small>Co-Founder · Mathematics & Science Mentor</small>
+              <div className="ei-footer-card-links">
+                <a
+                  href="https://www.instagram.com/pawan24aug/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Instagram
+                </a>
+                <a href="/team">Meet our team</a>
+                <a href="/contact">Contact us</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
         <div className="ei-footer-bottom">
           <span>© {new Date().getFullYear()} Elevate Intelligence. All rights reserved.</span>
           <span>
@@ -942,6 +976,7 @@ function Hero() {
             <Play size={13} fill="currentColor" /> Book a free demo
           </Link>
         </div>
+
         <div className="ei-hero-pills reveal" style={delay(280)}>
           {learningPaths.map((path) => (
             <Link key={path.id} to="/courses" className="ei-hero-pill">
@@ -1598,17 +1633,9 @@ function AboutPage() {
                 <span className="ei-story-ring r1" />
                 <span className="ei-story-ring r2" />
                 <span className="ei-story-ring r3" />
-                <span className="ei-story-stamp">
-                  EI<i>✳</i>
-                </span>
-                <div className="ei-story-card">
-                  <span>THE ELEVATE WAY</span>
-                  <b>
-                    Learning that
-                    <br />
-                    stays with you.
-                  </b>
-                  <i />
+
+                <div className="ei-story-logo">
+                  <img src="/logo.jpeg" alt="Elevate Intelligence" />
                 </div>
               </div>
             </TiltCard>
@@ -1751,8 +1778,8 @@ function ContactForm() {
 
 function ContactPage() {
   const info = [
-    { icon: Phone, label: 'Call us', value: '+91 81696 76574', href: `tel:${TEL}` },
-    { icon: PhoneCall, label: 'Alternate', value: '+91 82866 63068', href: `tel:${TEL2}` },
+    { icon: Phone, label: 'Call us', value: '+91 99302 72733', href: `tel:${TEL}` },
+    { icon: PhoneCall, label: 'Alternate', value: '+91 77100 49625', href: `tel:${TEL2}` },
     { icon: Mail, label: 'Email', value: MAIL, href: `mailto:${MAIL}` },
     { icon: MapPin, label: 'Visit us', value: 'Shop No. 421, SS: 03, Sector 01, Koparkhairane, Navi Mumbai - 400709' },
     { icon: Clock, label: 'Hours', value: 'Monday – Saturday' },

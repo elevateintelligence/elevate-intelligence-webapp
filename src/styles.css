@@ -9869,3 +9869,427 @@ h5,
 .ei-footer-card-links a:hover {
   border-bottom-color: currentColor;
 }
+
+/* Consistent colorful top accent on website cards */
+.course-card,
+.art-card,
+.team-card,
+.branch-card,
+.metric-card,
+.mentor-profile,
+.feature-card,
+.review-card,
+.ei-program,
+.ei-impact,
+.ei-mentor,
+.ei-review,
+.ei-story-card,
+.ei-contact-card,
+.ei-footer-feature-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.course-card::before,
+.art-card::before,
+.team-card::before,
+.branch-card::before,
+.metric-card::before,
+.mentor-profile::before,
+.feature-card::before,
+.review-card::before,
+.ei-program::before,
+.ei-impact::before,
+.ei-mentor::before,
+.ei-review::before,
+.ei-story-card::before,
+.ei-contact-card::before,
+.ei-footer-feature-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #3155a3;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.course-card:nth-child(4n + 2)::before,
+.art-card:nth-child(4n + 2)::before,
+.team-card:nth-child(4n + 2)::before,
+.feature-card:nth-child(4n + 2)::before,
+.ei-program:nth-child(4n + 2)::before,
+.ei-impact:nth-child(4n + 2)::before,
+.ei-mentor:nth-child(4n + 2)::before,
+.ei-review:nth-child(4n + 2)::before,
+.ei-contact-card:nth-child(4n + 2)::before,
+.ei-footer-feature-card:nth-child(4n + 2)::before {
+  background: #13a995;
+}
+
+.course-card:nth-child(4n + 3)::before,
+.art-card:nth-child(4n + 3)::before,
+.team-card:nth-child(4n + 3)::before,
+.feature-card:nth-child(4n + 3)::before,
+.ei-program:nth-child(4n + 3)::before,
+.ei-impact:nth-child(4n + 3)::before,
+.ei-mentor:nth-child(4n + 3)::before,
+.ei-review:nth-child(4n + 3)::before,
+.ei-contact-card:nth-child(4n + 3)::before,
+.ei-footer-feature-card:nth-child(4n + 3)::before {
+  background: #f5a623;
+}
+
+.course-card:nth-child(4n)::before,
+.art-card:nth-child(4n)::before,
+.team-card:nth-child(4n)::before,
+.feature-card:nth-child(4n)::before,
+.ei-program:nth-child(4n)::before,
+.ei-impact:nth-child(4n)::before,
+.ei-mentor:nth-child(4n)::before,
+.ei-review:nth-child(4n)::before,
+.ei-contact-card:nth-child(4n)::before,
+.ei-footer-feature-card:nth-child(4n)::before {
+  background: #805ad5;
+}
+
+
+/* Fix clipped label in About page EI illustration */
+.ei-story-art {
+  position: relative;
+}
+
+.ei-story-card {
+  left: 24px;
+  top: 24px;
+  right: auto;
+  bottom: auto;
+  width: min(260px, calc(100% - 48px));
+  box-sizing: border-box;
+  padding: 20px;
+  z-index: 5;
+  overflow-wrap: break-word;
+}
+
+.ei-story-card span,
+.ei-story-card b {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .ei-story-card {
+    left: 16px;
+    top: 16px;
+    width: calc(100% - 32px);
+    padding: 16px;
+  }
+}
+
+/* About page EI card — restore reference layout */
+.ei-story-card {
+  left: auto !important;
+  top: auto !important;
+  right: 26px !important;
+  bottom: 26px !important;
+  width: 36% !important;
+  min-width: 190px;
+  max-width: 360px;
+  box-sizing: border-box;
+  padding: 18px !important;
+  z-index: 5;
+}
+
+.ei-story-stamp {
+  z-index: 2;
+}
+
+@media (max-width: 520px) {
+  .ei-story-card {
+    right: 16px !important;
+    bottom: 16px !important;
+    width: calc(100% - 32px) !important;
+    min-width: 0;
+  }
+}
+
+/* Final fix: EI About illustration card text clipping */
+.ei-story-art .ei-story-card {
+  position: absolute !important;
+  left: auto !important;
+  top: auto !important;
+  right: 20px !important;
+  bottom: 20px !important;
+
+  width: 260px !important;
+  max-width: calc(100% - 40px) !important;
+  min-width: 0 !important;
+
+  box-sizing: border-box !important;
+  padding: 20px !important;
+  overflow: visible !important;
+  z-index: 10;
+}
+
+.ei-story-art .ei-story-card span {
+  display: block;
+  width: 100%;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+.ei-story-art .ei-story-card b {
+  display: block;
+  width: 100%;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.35;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+@media (max-width: 520px) {
+  .ei-story-art .ei-story-card {
+    right: 14px !important;
+    bottom: 14px !important;
+    max-width: calc(100% - 28px) !important;
+    padding: 16px !important;
+  }
+}
+
+/* Final fix: EI About illustration card text clipping */
+.ei-story-art .ei-story-card {
+  position: absolute !important;
+  left: auto !important;
+  top: auto !important;
+  right: 20px !important;
+  bottom: 20px !important;
+
+  width: 260px !important;
+  max-width: calc(100% - 40px) !important;
+  min-width: 0 !important;
+
+  box-sizing: border-box !important;
+  padding: 20px !important;
+  overflow: visible !important;
+  z-index: 10;
+}
+
+.ei-story-art .ei-story-card span {
+  display: block;
+  width: 100%;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+.ei-story-art .ei-story-card b {
+  display: block;
+  width: 100%;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.35;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+@media (max-width: 520px) {
+  .ei-story-art .ei-story-card {
+    right: 14px !important;
+    bottom: 14px !important;
+    max-width: calc(100% - 28px) !important;
+    padding: 16px !important;
+  }
+}
+
+/* Final fix: EI About illustration card text clipping */
+.ei-story-art .ei-story-card {
+  position: absolute !important;
+  left: auto !important;
+  top: auto !important;
+  right: 20px !important;
+  bottom: 20px !important;
+
+  width: 260px !important;
+  max-width: calc(100% - 40px) !important;
+  min-width: 0 !important;
+
+  box-sizing: border-box !important;
+  padding: 20px !important;
+  overflow: visible !important;
+  z-index: 10;
+}
+
+.ei-story-art .ei-story-card span {
+  display: block;
+  width: 100%;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+.ei-story-art .ei-story-card b {
+  display: block;
+  width: 100%;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.35;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+@media (max-width: 520px) {
+  .ei-story-art .ei-story-card {
+    right: 11px !important;
+    bottom: 11px !important;
+    max-width: calc(100% - 28px) !important;
+    padding: 16px !important;
+  }
+}
+
+/* Final fix: EI About illustration card text clipping */
+.ei-story-art .ei-story-card {
+  position: absolute !important;
+  left: auto !important;
+  top: auto !important;
+  right: 20px !important;
+  bottom: 20px !important;
+
+  width: 260px !important;
+  max-width: calc(100% - 40px) !important;
+  min-width: 0 !important;
+
+  box-sizing: border-box !important;
+  padding: 20px !important;
+  overflow: visible !important;
+  z-index: 10;
+}
+
+.ei-story-art .ei-story-card span {
+  display: block;
+  width: 100%;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+.ei-story-art .ei-story-card b {
+  display: block;
+  width: 100%;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.35;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+@media (max-width: 520px) {
+  .ei-story-art .ei-story-card {
+    right: 11px !important;
+    bottom: 11px !important;
+    max-width: calc(100% - 28px) !important;
+    padding: 16px !important;
+  }
+}
+
+/* Make the white card inside EI illustration smaller */
+.ei-story-card {
+  width: 170px;
+  padding: 14px;
+  box-sizing: border-box;
+}
+
+.ei-story-card b {
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.ei-story-card span {
+  font-size: 8px;
+}
+
+
+/* White EI card: match reference screenshot */
+.ei-story-card {
+  width: 196px !important;
+  box-sizing: border-box;
+  padding: 18px !important;
+
+  left: auto !important;
+  top: auto !important;
+  right: 26px !important;
+  bottom: 26px !important;
+}
+
+.ei-story-card b {
+  font-size: 18px !important;
+  line-height: 1.25 !important;
+}
+
+.ei-story-card span {
+  font-size: 9px !important;
+}
+
+@media (max-width: 520px) {
+  .ei-story-card {
+    width: 170px !important;
+    right: 16px !important;
+    bottom: 16px !important;
+  }
+}
+
+/* Reduce white EI card width and height */
+.ei-story-card {
+  width: 165px !important;
+  padding: 12px !important;
+  right: 26px !important;
+  bottom: 26px !important;
+}
+
+.ei-story-card b {
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+  margin-top: 7px !important;
+}
+
+.ei-story-card span {
+  font-size: 8px !important;
+}
+
+
+/* EI white card: compact width, fixed reference height */
+.ei-story-card {
+  width: 165px !important;
+  height: 130px !important;
+  padding: 14px !important;
+  box-sizing: border-box !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ei-story-card b {
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+  margin-top: 7px !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+.ei-story-card span {
+  font-size: 8px !important;
+}
+

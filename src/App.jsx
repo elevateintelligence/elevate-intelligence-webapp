@@ -774,14 +774,22 @@ function Hero() {
           From school fundamentals to industry-ready technology skills — learn online or in person at our Koparkhairane,
           Navi Mumbai centre, guided by mentors who care about your progress.
         </p>
-        <div className="ei-hero-pills reveal" style={delay(220)}>
+        <div className="ei-hero-actions reveal" style={delay(220)}>
+          <Link to="/courses" className="ei-btn ei-btn-primary ei-btn-lg">
+            Explore our courses <ArrowRight size={16} />
+          </Link>
+          <Link to="/contact" className="ei-btn ei-btn-outline ei-btn-lg">
+            <Play size={13} fill="currentColor" /> Book a free demo
+          </Link>
+        </div>
+        <div className="ei-hero-pills reveal" style={delay(280)}>
           {learningPaths.map((path) => (
             <Link key={path.id} to="/courses" className="ei-hero-pill">
               <path.icon size={14} /> {path.title} · {path.pills[0]}
             </Link>
           ))}
         </div>
-        <div className="ei-hero-proof reveal" style={delay(280)}>
+        <div className="ei-hero-proof reveal" style={delay(340)}>
           <div className="ei-avatars" aria-hidden="true">
             <span>
               <Atom size={14} />
@@ -799,14 +807,6 @@ function Hero() {
           <p>
             <strong>Personal attention.</strong> A learning community that shows up for you.
           </p>
-        </div>
-        <div className="ei-hero-actions reveal" style={delay(340)}>
-          <Link to="/courses" className="ei-btn ei-btn-primary ei-btn-lg">
-            Explore our courses <ArrowRight size={16} />
-          </Link>
-          <Link to="/contact" className="ei-btn ei-btn-outline ei-btn-lg">
-            <Play size={13} fill="currentColor" /> Book a free demo
-          </Link>
         </div>
         <div className="ei-trust reveal" style={delay(420)}>
           <span>
@@ -1272,7 +1272,7 @@ function Testimonial() {
 function FAQ() {
   const [active, setActive] = useState(0);
   return (
-    <section className="ei-section" id="faq">
+    <section className="ei-section alt" id="faq">
       <div className="ei-container narrow">
         <SectionHead kicker="FAQ" title="Frequently asked" accent="questions." />
         <div className="ei-faq">

@@ -778,18 +778,10 @@ function Footer() {
               <small>Learning that moves you forward</small>
               <div className="ei-footer-card-links">
                 <a href="/">Website</a>
-                <a
-                  href="https://www.instagram.com/elevate_intelligence/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <a href="https://www.instagram.com/elevate_intelligence/" target="_blank" rel="noreferrer">
                   Instagram
                 </a>
-                <a
-                  href="https://www.linkedin.com/in/engineersurajsahani/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <a href="https://www.linkedin.com/in/engineersurajsahani/" target="_blank" rel="noreferrer">
                   LinkedIn
                 </a>
                 <a href={`mailto:${MAIL}`}>Email</a>
@@ -806,11 +798,7 @@ function Footer() {
               <b>Elevate Coders Academy</b>
               <small>Coding & technology learning</small>
               <div className="ei-footer-card-links">
-                <a
-                  href="https://www.youtube.com/@elevatecoders"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <a href="https://www.youtube.com/@elevatecoders" target="_blank" rel="noreferrer">
                   YouTube channel
                 </a>
                 <a href="/courses">Explore courses</a>
@@ -827,18 +815,10 @@ function Footer() {
               <b>Suraj Sahani</b>
               <small>Software Engineer · EdTech Educator</small>
               <div className="ei-footer-card-links">
-                <a
-                  href="https://www.linkedin.com/in/engineersurajsahani/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <a href="https://www.linkedin.com/in/engineersurajsahani/" target="_blank" rel="noreferrer">
                   LinkedIn
                 </a>
-                <a
-                  href="https://www.instagram.com/engineersurajsahani/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <a href="https://www.instagram.com/engineersurajsahani/" target="_blank" rel="noreferrer">
                   Instagram
                 </a>
                 <a
@@ -848,18 +828,10 @@ function Footer() {
                 >
                   Facebook
                 </a>
-                <a
-                  href="https://engineersurajsahani.netlify.app/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <a href="https://engineersurajsahani.netlify.app/" target="_blank" rel="noreferrer">
                   Portfolio
                 </a>
-                <a
-                  href="https://softwareengineersurajsahani.netlify.app/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <a href="https://softwareengineersurajsahani.netlify.app/" target="_blank" rel="noreferrer">
                   Software Portfolio
                 </a>
               </div>
@@ -874,11 +846,7 @@ function Footer() {
               <b>Pawan Gupta</b>
               <small>Co-Founder · Mathematics & Science Mentor</small>
               <div className="ei-footer-card-links">
-                <a
-                  href="https://www.instagram.com/pawan24aug/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <a href="https://www.instagram.com/pawan24aug/" target="_blank" rel="noreferrer">
                   Instagram
                 </a>
                 <a href="/team">Meet our team</a>

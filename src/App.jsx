@@ -590,7 +590,10 @@ function Navbar() {
             ))}
           </div>
           <div className="ei-nav-actions">
-            <NavLink to="/login" className={({ isActive }) => `ei-btn ei-btn-outline ei-btn-sm ${isActive ? 'active' : ''}`}>
+            <NavLink
+              to="/login"
+              className={({ isActive }) => `ei-btn ei-btn-outline ei-btn-sm ${isActive ? 'active' : ''}`}
+            >
               Branch Login <ArrowUpRight size={13} />
             </NavLink>
             <Link to="/contact" className="ei-btn ei-btn-primary ei-btn-sm">
@@ -694,14 +697,20 @@ function Footer() {
         </div>
         <div className="ei-footer-feature-grid">
           <article className="ei-footer-feature-card">
-            <span className="ei-footer-feature-icon"><Globe size={20} /></span>
+            <span className="ei-footer-feature-icon">
+              <Globe size={20} />
+            </span>
             <div className="ei-footer-feature-content">
               <b>Elevate Intelligence</b>
               <small>Learning that moves you forward</small>
               <div className="ei-footer-card-links">
                 <a href="/">Website</a>
-                <a href="https://www.instagram.com/elevate_intelligence/" target="_blank" rel="noreferrer">Instagram</a>
-                <a href="https://www.linkedin.com/in/engineersurajsahani/" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a href="https://www.instagram.com/elevate_intelligence/" target="_blank" rel="noreferrer">
+                  Instagram
+                </a>
+                <a href="https://www.linkedin.com/in/engineersurajsahani/" target="_blank" rel="noreferrer">
+                  LinkedIn
+                </a>
                 <a href={`mailto:${MAIL}`}>Email</a>
                 <a href={`tel:${TEL}`}>Call us</a>
               </div>
@@ -709,12 +718,16 @@ function Footer() {
           </article>
 
           <article className="ei-footer-feature-card">
-            <span className="ei-footer-feature-icon"><Youtube size={20} /></span>
+            <span className="ei-footer-feature-icon">
+              <Youtube size={20} />
+            </span>
             <div className="ei-footer-feature-content">
               <b>Elevate Coders Academy</b>
               <small>Coding & technology learning</small>
               <div className="ei-footer-card-links">
-                <a href="https://www.youtube.com/@elevatecoders" target="_blank" rel="noreferrer">YouTube channel</a>
+                <a href="https://www.youtube.com/@elevatecoders" target="_blank" rel="noreferrer">
+                  YouTube channel
+                </a>
                 <a href="/courses">Explore courses</a>
                 <a href="/contact">Enquiry form</a>
               </div>
@@ -722,27 +735,47 @@ function Footer() {
           </article>
 
           <article className="ei-footer-feature-card">
-            <span className="ei-footer-feature-icon"><Linkedin size={20} /></span>
+            <span className="ei-footer-feature-icon">
+              <Linkedin size={20} />
+            </span>
             <div className="ei-footer-feature-content">
               <b>Suraj Sahani</b>
               <small>Software Engineer · EdTech Educator</small>
               <div className="ei-footer-card-links">
-                <a href="https://www.linkedin.com/in/engineersurajsahani/" target="_blank" rel="noreferrer">LinkedIn</a>
-                <a href="https://www.instagram.com/engineersurajsahani/" target="_blank" rel="noreferrer">Instagram</a>
-                <a href="https://www.facebook.com/people/Suraj-Sahani/100077668355471/" target="_blank" rel="noreferrer">Facebook</a>
-                <a href="https://engineersurajsahani.netlify.app/" target="_blank" rel="noreferrer">Portfolio</a>
-                <a href="https://softwareengineersurajsahani.netlify.app/" target="_blank" rel="noreferrer">Software Portfolio</a>
+                <a href="https://www.linkedin.com/in/engineersurajsahani/" target="_blank" rel="noreferrer">
+                  LinkedIn
+                </a>
+                <a href="https://www.instagram.com/engineersurajsahani/" target="_blank" rel="noreferrer">
+                  Instagram
+                </a>
+                <a
+                  href="https://www.facebook.com/people/Suraj-Sahani/100077668355471/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Facebook
+                </a>
+                <a href="https://engineersurajsahani.netlify.app/" target="_blank" rel="noreferrer">
+                  Portfolio
+                </a>
+                <a href="https://softwareengineersurajsahani.netlify.app/" target="_blank" rel="noreferrer">
+                  Software Portfolio
+                </a>
               </div>
             </div>
           </article>
 
           <article className="ei-footer-feature-card">
-            <span className="ei-footer-feature-icon"><Instagram size={20} /></span>
+            <span className="ei-footer-feature-icon">
+              <Instagram size={20} />
+            </span>
             <div className="ei-footer-feature-content">
               <b>Pawan Gupta</b>
               <small>Co-Founder · Mathematics & Science Mentor</small>
               <div className="ei-footer-card-links">
-                <a href="https://www.instagram.com/pawan24aug/" target="_blank" rel="noreferrer">Instagram</a>
+                <a href="https://www.instagram.com/pawan24aug/" target="_blank" rel="noreferrer">
+                  Instagram
+                </a>
                 <a href="/team">Meet our team</a>
                 <a href="/contact">Contact us</a>
               </div>
@@ -1307,14 +1340,7 @@ function MentorsSection({ full = false }) {
             <TiltCard key={member.name} className="full reveal" maxTilt={6}>
               <article className={`ei-mentor ${index === 0 ? 'lead' : ''}`}>
                 <div className="ei-mentor-photo">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    width={400}
-                    height={300}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img src={member.image} alt={member.name} width={400} height={300} loading="lazy" decoding="async" />
                   <span className="ei-mentor-focus">
                     <Gift size={11} /> {member.focus}
                   </span>

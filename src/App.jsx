@@ -48,8 +48,8 @@ import emailjs from '@emailjs/browser';
 import EntityWorkspace from './EntityWorkspace.jsx';
 
 const API = import.meta.env.VITE_API_URL || 'https://elevate-intelligence-api.onrender.com/api';
-const TEL = '+918169676574';
-const TEL2 = '+918286663068';
+const TEL = '+919930272733';
+const TEL2 = '+917710049625';
 const MAIL = 'info.elevateintelligence@gmail.com';
 
 /* EmailJS — contact enquiry delivery */
@@ -307,43 +307,11 @@ const members = [
   },
 ];
 
-const socialGroups = [
-  {
-    name: 'Elevate Intelligence',
-    links: [{ kind: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/elevate_intelligence/' }],
-  },
-  {
-    name: 'Elevate Coders Academy',
-    links: [
-      { kind: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/elevatecodersacademy/' },
-      { kind: 'github', label: 'GitHub', href: 'https://github.com/engineersurajsahani' },
-      { kind: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@elevatecoders' },
-      { kind: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/elevate.coders.academy' },
-    ],
-  },
-  {
-    name: 'Suraj Sahani',
-    links: [
-      { kind: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/engineersurajsahani/' },
-      { kind: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/engineersurajsahani/' },
-      {
-        kind: 'facebook',
-        label: 'Facebook',
-        href: 'https://www.facebook.com/people/Suraj-Sahani/100077668355471/',
-      },
-      { kind: 'website', label: 'Portfolio', href: 'https://engineersurajsahani.netlify.app/' },
-      {
-        kind: 'website',
-        label: 'Software Engineer Portfolio',
-        href: 'https://softwareengineersurajsahani.netlify.app/',
-      },
-    ],
-  },
-  {
-    name: 'Pawan Gupta',
-    links: [{ kind: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/pawan24aug/' }],
-  },
-];
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const isTouchDevice = () =>
+  typeof window !== 'undefined' && window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
 /* ------------------------------------------------------------------ *
  *  Hooks & utilities
@@ -352,12 +320,21 @@ const socialGroups = [
 function useScrollReveal() {
   const { pathname } = useLocation();
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
     const run = () => {
       const nodes = document.querySelectorAll('.reveal:not(.is-in)');
-      if (!('IntersectionObserver' in window)) {
+      if (!('IntersectionObserver' in window) || prefersReducedMotion()) {
         nodes.forEach((n) => n.classList.add('is-in'));
         return null;
       }
+      const vh = window.innerHeight || 800;
+      nodes.forEach((n) => {
+        const rect = n.getBoundingClientRect();
+        if (rect.top < vh * 0.95 && rect.bottom > 0) n.classList.add('is-in');
+      });
+      const remaining = document.querySelectorAll('.reveal:not(.is-in)');
+      if (!remaining.length) return null;
+      const isMobile = window.innerWidth <= 720;
       const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -367,9 +344,12 @@ function useScrollReveal() {
             }
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -60px 0px' },
+        {
+          threshold: isMobile ? 0.05 : 0.12,
+          rootMargin: isMobile ? '0px 0px -16px 0px' : '0px 0px -60px 0px',
+        },
       );
-      nodes.forEach((n) => io.observe(n));
+      remaining.forEach((n) => io.observe(n));
       return io;
     };
     const io = run();
@@ -441,6 +421,7 @@ function TiltCard({ children, className = '', maxTilt = 8, glare = true }) {
   const ref = useRef(null);
   const glareRef = useRef(null);
   const move = (event) => {
+    if (prefersReducedMotion() || isTouchDevice()) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -478,7 +459,7 @@ function Brand({ light = false }) {
   return (
     <Link to="/" className={`brand ${light ? 'brand-light' : ''}`} aria-label="Elevate Intelligence — Home">
       <span className="brand-mark">
-        <img src="/logo.jpeg" alt="Elevate Intelligence logo" />
+        <img src="/logo.jpeg" alt="Elevate Intelligence logo" width={46} height={46} decoding="async" />
       </span>
       <span className="brand-text">
         <b>ELEVATE</b>
@@ -489,31 +470,49 @@ function Brand({ light = false }) {
 }
 
 function Announce() {
-  const [show, setShow] = useState(true);
+  const [show, setShow] = useState(() => {
+    try {
+      return sessionStorage.getItem('ei_announce_dismissed') !== '1';
+    } catch {
+      return true;
+    }
+  });
+  function dismiss() {
+    setShow(false);
+    try {
+      sessionStorage.setItem('ei_announce_dismissed', '1');
+    } catch {
+      /* ignore storage errors */
+    }
+  }
   if (!show) return null;
   return (
     <div className="ei-announce">
-      <div className="ei-announce-track">
-        {[0, 1].map((row) => (
-          <div className="ei-announce-row" key={row} aria-hidden={row === 1}>
-            <span>🎓</span>
-            <b>New batches starting soon</b>
-            <i>✳</i>
-            <span>Book a free demo class</span>
-            <i>✳</i>
-            <span>Online + classroom, Koparkhairane · Navi Mumbai</span>
-            <i>✳</i>
-            <span>Science · Mathematics · Programming · Career technology</span>
-            <i>✳</i>
-          </div>
-        ))}
+      <div className="ei-announce-viewport">
+        <div className="ei-announce-track">
+          {[0, 1].map((row) => (
+            <div className="ei-announce-row" key={row} aria-hidden={row === 1}>
+              <span aria-hidden="true">🎓</span>
+              <b>New batches starting soon</b>
+              <i aria-hidden="true">✳</i>
+              <span>Book a free demo class</span>
+              <i aria-hidden="true">✳</i>
+              <span>Online + classroom, Koparkhairane · Navi Mumbai</span>
+              <i aria-hidden="true">✳</i>
+              <span>Science · Mathematics · Programming · Career technology</span>
+              <i aria-hidden="true">✳</i>
+            </div>
+          ))}
+        </div>
       </div>
-      <Link className="ei-announce-cta" to="/contact">
-        Book free demo <ArrowRight size={13} />
-      </Link>
-      <button className="ei-announce-close" onClick={() => setShow(false)} aria-label="Dismiss announcement">
-        <X size={14} />
-      </button>
+      <div className="ei-announce-actions">
+        <Link className="ei-announce-cta" to="/contact">
+          Book free demo <ArrowRight size={13} />
+        </Link>
+        <button className="ei-announce-close" onClick={dismiss} aria-label="Dismiss announcement">
+          <X size={14} />
+        </button>
+      </div>
     </div>
   );
 }
@@ -521,6 +520,10 @@ function Announce() {
 function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const burgerRef = useRef(null);
+  const drawerRef = useRef(null);
+  const closeRef = useRef(null);
+  const wasOpenRef = useRef(false);
   const links = [
     ['Home', '/'],
     ['Courses', '/courses'],
@@ -536,13 +539,42 @@ function Navbar() {
   }, []);
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      wasOpenRef.current = true;
+      closeRef.current?.focus();
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      burgerRef.current?.focus();
+    }
+    const onKeyDown = (event) => {
+      if (!open) return;
+      if (event.key === 'Escape') {
+        setOpen(false);
+        return;
+      }
+      if (event.key === 'Tab' && drawerRef.current) {
+        const focusables = drawerRef.current.querySelectorAll('a[href], button:not([disabled])');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, [open]);
   return (
     <>
-      <nav className={`ei-nav ${scrolled ? 'is-scrolled' : ''}`}>
+      <nav className={`ei-nav ${scrolled ? 'is-scrolled' : ''}`} aria-label="Main navigation">
         <div className="ei-nav-inner">
           <Brand />
           <div className="ei-nav-pill">
@@ -558,6 +590,12 @@ function Navbar() {
             ))}
           </div>
           <div className="ei-nav-actions">
+            <NavLink
+              to="/login"
+              className={({ isActive }) => `ei-btn ei-btn-outline ei-btn-sm ${isActive ? 'active' : ''}`}
+            >
+              Branch Login <ArrowUpRight size={13} />
+            </NavLink>
             <Link to="/contact" className="ei-btn ei-btn-primary ei-btn-sm">
               <Rocket size={13} /> Book free demo
             </Link>
@@ -569,17 +607,32 @@ function Navbar() {
             <Link to="/contact" className="ei-btn ei-btn-primary ei-btn-sm">
               Book demo
             </Link>
-            <button className="ei-burger" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
+            <button
+              ref={burgerRef}
+              className="ei-burger"
+              onClick={() => setOpen(!open)}
+              aria-label="Toggle menu"
+              aria-expanded={open}
+              aria-controls="mobile-nav-drawer"
+            >
               {open ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
       </nav>
-      <div className={`ei-drawer-backdrop ${open ? 'open' : ''}`} onClick={() => setOpen(false)} />
-      <aside className={`ei-drawer ${open ? 'open' : ''}`}>
+      <div className={`ei-drawer-backdrop ${open ? 'open' : ''}`} onClick={() => setOpen(false)} aria-hidden="true" />
+      <aside
+        id="mobile-nav-drawer"
+        ref={drawerRef}
+        className={`ei-drawer ${open ? 'open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+        aria-hidden={!open}
+      >
         <div className="ei-drawer-head">
           <Brand />
-          <button className="ei-burger" onClick={() => setOpen(false)} aria-label="Close menu">
+          <button ref={closeRef} className="ei-burger" onClick={() => setOpen(false)} aria-label="Close menu">
             <X size={16} />
           </button>
         </div>
@@ -703,10 +756,10 @@ function Footer() {
             <h4>Reach us</h4>
             <ul>
               <li>
-                <a href={`tel:${TEL}`}>+91 81696 76574</a>
+                <a href={`tel:${TEL}`}>+91 99302 72733</a>
               </li>
               <li>
-                <a href={`tel:${TEL2}`}>+91 82866 63068</a>
+                <a href={`tel:${TEL2}`}>+91 77100 49625</a>
               </li>
               <li>
                 <a href={`mailto:${MAIL}`}>{MAIL}</a>
@@ -714,25 +767,95 @@ function Footer() {
             </ul>
           </div>
         </div>
-        <div className="ei-social-groups">
-          {socialGroups.map((group) => (
-            <div className="ei-social-group" key={group.name}>
-              <h5>{group.name}</h5>
-              <ul>
-                {group.links.map((link) => {
-                  const Icon = SOCIAL_ICONS[link.kind] || Globe;
-                  return (
-                    <li key={link.href}>
-                      <a href={link.href} target="_blank" rel="noreferrer">
-                        <Icon size={14} /> {link.label} <ArrowUpRight size={12} />
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
+
+        <div className="ei-footer-feature-grid">
+          <article className="ei-footer-feature-card">
+            <span className="ei-footer-feature-icon">
+              <Globe size={20} />
+            </span>
+            <div className="ei-footer-feature-content">
+              <b>Elevate Intelligence</b>
+              <small>Learning that moves you forward</small>
+              <div className="ei-footer-card-links">
+                <a href="/">Website</a>
+                <a href="https://www.instagram.com/elevate_intelligence/" target="_blank" rel="noreferrer">
+                  Instagram
+                </a>
+                <a href="https://www.linkedin.com/in/engineersurajsahani/" target="_blank" rel="noreferrer">
+                  LinkedIn
+                </a>
+                <a href={`mailto:${MAIL}`}>Email</a>
+                <a href={`tel:${TEL}`}>Call us</a>
+              </div>
             </div>
-          ))}
+          </article>
+
+          <article className="ei-footer-feature-card">
+            <span className="ei-footer-feature-icon">
+              <Youtube size={20} />
+            </span>
+            <div className="ei-footer-feature-content">
+              <b>Elevate Coders Academy</b>
+              <small>Coding & technology learning</small>
+              <div className="ei-footer-card-links">
+                <a href="https://www.youtube.com/@elevatecoders" target="_blank" rel="noreferrer">
+                  YouTube channel
+                </a>
+                <a href="/courses">Explore courses</a>
+                <a href="/contact">Enquiry form</a>
+              </div>
+            </div>
+          </article>
+
+          <article className="ei-footer-feature-card">
+            <span className="ei-footer-feature-icon">
+              <Linkedin size={20} />
+            </span>
+            <div className="ei-footer-feature-content">
+              <b>Suraj Sahani</b>
+              <small>Software Engineer · EdTech Educator</small>
+              <div className="ei-footer-card-links">
+                <a href="https://www.linkedin.com/in/engineersurajsahani/" target="_blank" rel="noreferrer">
+                  LinkedIn
+                </a>
+                <a href="https://www.instagram.com/engineersurajsahani/" target="_blank" rel="noreferrer">
+                  Instagram
+                </a>
+                <a
+                  href="https://www.facebook.com/people/Suraj-Sahani/100077668355471/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Facebook
+                </a>
+                <a href="https://engineersurajsahani.netlify.app/" target="_blank" rel="noreferrer">
+                  Portfolio
+                </a>
+                <a href="https://softwareengineersurajsahani.netlify.app/" target="_blank" rel="noreferrer">
+                  Software Portfolio
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article className="ei-footer-feature-card">
+            <span className="ei-footer-feature-icon">
+              <Instagram size={20} />
+            </span>
+            <div className="ei-footer-feature-content">
+              <b>Pawan Gupta</b>
+              <small>Co-Founder · Mathematics & Science Mentor</small>
+              <div className="ei-footer-card-links">
+                <a href="https://www.instagram.com/pawan24aug/" target="_blank" rel="noreferrer">
+                  Instagram
+                </a>
+                <a href="/team">Meet our team</a>
+                <a href="/contact">Contact us</a>
+              </div>
+            </div>
+          </article>
         </div>
+
         <div className="ei-footer-bottom">
           <span>© {new Date().getFullYear()} Elevate Intelligence. All rights reserved.</span>
           <span>
@@ -772,7 +895,7 @@ function BackToTop() {
   return (
     <button
       className={`back-to-top ${show ? 'show' : ''}`}
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })}
       aria-label="Back to top"
     >
       <ChevronUp size={20} />
@@ -813,31 +936,40 @@ function Hero() {
           From school fundamentals to industry-ready technology skills — learn online or in person at our Koparkhairane,
           Navi Mumbai centre, guided by mentors who care about your progress.
         </p>
-        <div className="ei-hero-pills reveal" style={delay(220)}>
-          {learningPaths.map((path) => (
-            <Link key={path.id} to="/courses" className="ei-hero-pill">
-              <path.icon size={14} /> {path.title} · {path.pills[0]}
-            </Link>
-          ))}
-        </div>
-        <div className="ei-hero-proof reveal" style={delay(280)}>
-          <div className="ei-avatars">
-            <span>EI</span>
-            <span>EI</span>
-            <span>EI</span>
-            <span>EI</span>
-          </div>
-          <p>
-            <strong>Personal attention.</strong> A learning community that shows up for you.
-          </p>
-        </div>
-        <div className="ei-hero-actions reveal" style={delay(340)}>
+        <div className="ei-hero-actions reveal" style={delay(220)}>
           <Link to="/courses" className="ei-btn ei-btn-primary ei-btn-lg">
             Explore our courses <ArrowRight size={16} />
           </Link>
           <Link to="/contact" className="ei-btn ei-btn-outline ei-btn-lg">
             <Play size={13} fill="currentColor" /> Book a free demo
           </Link>
+        </div>
+
+        <div className="ei-hero-pills reveal" style={delay(280)}>
+          {learningPaths.map((path) => (
+            <Link key={path.id} to="/courses" className="ei-hero-pill">
+              <path.icon size={14} /> {path.title} · {path.pills[0]}
+            </Link>
+          ))}
+        </div>
+        <div className="ei-hero-proof reveal" style={delay(340)}>
+          <div className="ei-avatars" aria-hidden="true">
+            <span>
+              <Atom size={14} />
+            </span>
+            <span>
+              <Brain size={14} />
+            </span>
+            <span>
+              <Code2 size={14} />
+            </span>
+            <span>
+              <Rocket size={14} />
+            </span>
+          </div>
+          <p>
+            <strong>Personal attention.</strong> A learning community that shows up for you.
+          </p>
         </div>
         <div className="ei-trust reveal" style={delay(420)}>
           <span>
@@ -909,10 +1041,16 @@ function Bento() {
                 </span>
                 <div className="ei-bento-unlock-line">
                   <span>UNLOCK</span>
-                  <span className="ei-avatars sm">
-                    <span>EI</span>
-                    <span>EI</span>
-                    <span>EI</span>
+                  <span className="ei-avatars sm" aria-hidden="true">
+                    <span>
+                      <Atom size={12} />
+                    </span>
+                    <span>
+                      <Code2 size={12} />
+                    </span>
+                    <span>
+                      <Laptop size={12} />
+                    </span>
                   </span>
                   <span>YOUR</span>
                 </div>
@@ -940,7 +1078,7 @@ function Bento() {
                     <p>A PLACE FOR EVERY AMBITION</p>
                   </div>
                   <div className="ei-bento-poster-logo tilt-pop">
-                    <img src="/logo.jpeg" alt="Elevate Intelligence" />
+                    <img src="/logo.jpeg" alt="Elevate Intelligence" width={150} height={150} decoding="async" />
                   </div>
                   <div className="ei-bento-poster-foot tilt-pop-sm">
                     <Link to="/contact" className="ei-btn ei-btn-light">
@@ -1205,7 +1343,7 @@ function MentorsSection({ full = false }) {
             <TiltCard key={member.name} className="full reveal" maxTilt={6}>
               <article className={`ei-mentor ${index === 0 ? 'lead' : ''}`}>
                 <div className="ei-mentor-photo">
-                  <img src={member.image} alt={member.name} loading="lazy" />
+                  <img src={member.image} alt={member.name} width={400} height={300} loading="lazy" decoding="async" />
                   <span className="ei-mentor-focus">
                     <Gift size={11} /> {member.focus}
                   </span>
@@ -1297,7 +1435,7 @@ function Testimonial() {
 function FAQ() {
   const [active, setActive] = useState(0);
   return (
-    <section className="ei-section" id="faq">
+    <section className="ei-section alt" id="faq">
       <div className="ei-container narrow">
         <SectionHead kicker="FAQ" title="Frequently asked" accent="questions." />
         <div className="ei-faq">
@@ -1350,9 +1488,12 @@ function FinalCTA() {
 function Home() {
   return (
     <>
+      <a className="ei-skip" href="#main-content">
+        Skip to main content
+      </a>
       <Announce />
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <Ticker />
         <Bento />
@@ -1399,8 +1540,13 @@ function PageHero({ kicker, title, accent, lead }) {
 function Shell({ children }) {
   return (
     <>
+      <a className="ei-skip" href="#main-content">
+        Skip to main content
+      </a>
       <Navbar />
-      <main>{children}</main>
+      <main id="main-content" tabIndex={-1}>
+        {children}
+      </main>
       <Footer />
     </>
   );
@@ -1455,17 +1601,9 @@ function AboutPage() {
                 <span className="ei-story-ring r1" />
                 <span className="ei-story-ring r2" />
                 <span className="ei-story-ring r3" />
-                <span className="ei-story-stamp">
-                  EI<i>✳</i>
-                </span>
-                <div className="ei-story-card">
-                  <span>THE ELEVATE WAY</span>
-                  <b>
-                    Learning that
-                    <br />
-                    stays with you.
-                  </b>
-                  <i />
+
+                <div className="ei-story-logo">
+                  <img src="/logo.jpeg" alt="Elevate Intelligence" />
                 </div>
               </div>
             </TiltCard>
@@ -1608,8 +1746,8 @@ function ContactForm() {
 
 function ContactPage() {
   const info = [
-    { icon: Phone, label: 'Call us', value: '+91 81696 76574', href: `tel:${TEL}` },
-    { icon: PhoneCall, label: 'Alternate', value: '+91 82866 63068', href: `tel:${TEL2}` },
+    { icon: Phone, label: 'Call us', value: '+91 99302 72733', href: `tel:${TEL}` },
+    { icon: PhoneCall, label: 'Alternate', value: '+91 77100 49625', href: `tel:${TEL2}` },
     { icon: Mail, label: 'Email', value: MAIL, href: `mailto:${MAIL}` },
     { icon: MapPin, label: 'Visit us', value: 'Shop No. 421, SS: 03, Sector 01, Koparkhairane, Navi Mumbai - 400709' },
     { icon: Clock, label: 'Hours', value: 'Monday – Saturday' },
